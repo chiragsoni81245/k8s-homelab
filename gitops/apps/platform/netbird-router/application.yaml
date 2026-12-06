@@ -1,7 +1,8 @@
 # NetBird routing peer INSIDE the cluster, for the LoadBalancer IPs (192.168.0.200-220: Envoy Gateway, Samba).
 # Why a pod: on a single node the host NetBird agent can't route to an LB IP that the same node announces (a node
 # can't ARP-resolve its own announced IP). From a pod, Cilium treats LB IPs as service addresses and sends the
-# traffic straight to Envoy/Samba - no ARP involved. The host agent (scripts/70-netbird.sh) stays a plain peer for
+# traffic straight to Envoy/Samba - no ARP involved. For FORWARDED traffic this needs `socketLB.hostNamespaceOnly: true`
+# in the Cilium values (per-packet LB at the pod veth); with full socket LB it is lost. The host agent (scripts/70-netbird.sh) stays a plain peer for
 # SSH/kubectl and keeps working when Kubernetes is down. Details + NetBird console steps: docs/networking.md.
 #
 # ONE-TIME: put a reusable + ephemeral NetBird setup key (auto-group k8s-router) in Proton Pass as the password of
