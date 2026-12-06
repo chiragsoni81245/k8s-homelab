@@ -40,6 +40,14 @@ laptop -WireGuard-> k8s-router pod (wt0) -masquerade-> pod eth0 -Cilium service 
 Cilium stays off the host's `wt0` (`devices: "en+,eth+"` in the Cilium values): with its eBPF on `wt0`, LB-IP traffic
 was taken before NetBird's forward ACL and silently lost.
 
+The "Cilium service LB" step only works for FORWARDED packets because of `socketLB.hostNamespaceOnly: true` in the
+Cilium values. With full socket LB (the default), Cilium translates an LB IP to a backend at `connect()` time, and only
+for sockets opened inside the pod. Packets the router forwards from `wt0` never open a socket, so they left the pod still
+addressed to `.200`, went toward the LAN, and were lost. NetBird's counters showed this: SYNs accepted and masqueraded,
+but never a reply (`RELATED,ESTABLISHED` stayed at 0). Testing from inside the pod (`curl`/`nc` to `.200`) PASSES
+either way, so it can't show this problem. Test from a NetBird client instead. Check the setting:
+`kubectl -n kube-system exec ds/cilium -- cilium-dbg status --verbose | grep 'Socket LB Coverage'` -> `Hostns-only`.
+
 ### NetBird console (once)
 1. **Groups**: `k8s-router` (the pod) and one for your own devices, e.g. `admins`.
 2. **Setup key** for the pod: reusable, **ephemeral**, auto-assigned group `k8s-router`. Ephemeral matters: the pod

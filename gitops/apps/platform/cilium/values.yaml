@@ -3,6 +3,12 @@
 k8sServiceHost: k8s-api.homelab.chiragsoni.org
 k8sServicePort: 6443
 kubeProxyReplacement: true
+# Socket LB only in the host namespace; pods get per-packet LB at their veth instead. Needed by the netbird-router pod:
+# traffic it FORWARDS from wt0 to LB IPs (192.168.0.200/.201) never goes through a socket connect() in the pod, so with
+# full socket LB it left the pod un-translated, headed for the LAN, and was lost (SYNs never answered). The pod's OWN
+# connections (curl/nc from inside it) worked either way, which hid the problem. See docs/networking.md.
+socketLB:
+  hostNamespaceOnly: true
 # Restart the agents when cilium-config changes; otherwise edits here (e.g. devices) only apply after a manual restart.
 rollOutCiliumPods: true
 # Only the LAN NICs - NOT NetBird's wt0 (auto-detection picks it). With Cilium's eBPF on wt0, LoadBalancer-IP traffic
