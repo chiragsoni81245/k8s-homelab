@@ -47,7 +47,7 @@ data:
   SAMBA_VOLUME_CONFIG_media: >-
     [Media];
     path = /shares/data/Media;
-    valid users = chirag @family;
+    valid users = chirag robin;
     write list = chirag;
     read only = yes;
     force user = chirag;
