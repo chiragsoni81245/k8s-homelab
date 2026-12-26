@@ -19,7 +19,7 @@ spec:
       annotations:
         # Bump with every change to configmap-samba-config.yaml: env from a ConfigMap is read only at pod start,
         # so the new pod template is what makes Argo roll the pod.
-        homelab/config-revision: "2"
+        homelab/config-revision: "3"
     spec:
       # Any node with /DATA mounted (label set by setup.sh, master or worker). No such node = the pod stays Pending.
       nodeSelector:

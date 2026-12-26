@@ -31,8 +31,11 @@ data:
   # Every user needs an explicit, unique UID: an automatic one takes the first free uid (1000), so `chirag` can't be
   # created and every share (`force user = chirag`) fails with NT_STATUS_NO_SUCH_USER.
   UID_robin: "1001"
+  GROUPS_chirag: media
+  GROUPS_robin: media
   # --- groups ---
   GROUP_family: "2001"
+  GROUP_media: "2002"     # may read the Media share
   # Example member (needs ACCOUNT_alice in the Secret):
   # GROUPS_alice: family
   # --- shares ---
@@ -46,11 +49,11 @@ data:
     force user = chirag;
     create mask = 0664;
     directory mask = 0775
-  # Media: chirag read/write, @family read-only
+  # Media: @media read-only, chirag read/write
   SAMBA_VOLUME_CONFIG_media: >-
     [Media];
     path = /shares/data/Media;
-    valid users = chirag robin;
+    valid users = @media;
     write list = chirag;
     read only = yes;
     force user = chirag;
