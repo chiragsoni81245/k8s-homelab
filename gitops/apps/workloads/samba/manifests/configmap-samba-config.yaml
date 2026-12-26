@@ -28,6 +28,9 @@ data:
   SAMBA_CONF_SERVER_STRING: homelab
   # --- users (passwords: Secret samba-users, key ACCOUNT_<name>) ---
   UID_chirag: "1000"
+  # Every user needs an explicit, unique UID: an automatic one takes the first free uid (1000), so `chirag` can't be
+  # created and every share (`force user = chirag`) fails with NT_STATUS_NO_SUCH_USER.
+  UID_robin: "1001"
   # --- groups ---
   GROUP_family: "2001"
   # Example member (needs ACCOUNT_alice in the Secret):
