@@ -22,7 +22,7 @@ spec:
   sources:
     - repoURL: https://github.com/chiragsoni81245/proton-secrets-operator.git
       path: charts/proton-secrets-operator
-      targetRevision: v1.0.0   # release tag (same as image.tag in values.yaml)
+      targetRevision: v1.0.1   # release tag (same as image.tag in values.yaml)
       helm:
         valueFiles:
           - $values/gitops/apps/platform/proton-secrets-operator/values.yaml
